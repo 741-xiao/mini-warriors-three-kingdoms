@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>三国小军团</title>
+    <script type="module" crossorigin src="/assets/index-DOkuMCWq.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-DsRUno5P.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Czdgk1Z8.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <aside id="rotate">
+      <svg viewBox="0 0 100 100" width="84" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="31" y="15" width="38" height="70" rx="6" transform="rotate(-55 50 50)"/>
+        <path d="M50 93A43 43 0 0 1 7 50l-5 10m5-10 9 8M50 7a43 43 0 0 1 43 43l5-10m-5 10-9-8"/>
+      </svg>
+      请将手机横过来
+    </aside>
+  </body>
+</html>

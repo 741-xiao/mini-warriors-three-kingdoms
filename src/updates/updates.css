@@ -1,0 +1,31 @@
+.patch-veil {
+  position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center;
+  background: rgba(14, 9, 5, .70); backdrop-filter: blur(3px);
+}
+.patch-dialog.mw-wood-modal {
+  width: min(450px, 90vw); max-height: 92vh; max-height: 92dvh; padding: clamp(10px, 3vh, 20px);
+  display: flex; flex-direction: column; gap: clamp(8px, 2.4vh, 16px); outline: none;
+}
+.patch-dialog header, .patch-dialog footer {
+  display: flex; align-items: center; gap: 10px; flex-shrink: 0; color: var(--gold);
+}
+.patch-dialog h2 { font: 700 20px var(--font-imperial); letter-spacing: .1em; }
+.patch-dialog header small { margin-left: auto; color: var(--ivory-muted); }
+.patch-dialog section { padding: 14px 17px; overflow-y: auto; line-height: 1.6; font-size: 15px; }
+.patch-dialog label, .patch-dialog strong { font-weight: bold; color: var(--cinnabar-ink); }
+.patch-dialog p { margin: 5px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.patch-dialog .patch-notes { padding-block: 7px; border-block: 1px solid var(--vellum-border); }
+.patch-dialog input {
+  padding: 9px; width: 100%; font-size: 16px; color: var(--ink); user-select: text; -webkit-user-select: text;
+  background: #fffaf0; border-radius: 5px; border: 1px solid #9a7955; margin-top: 6px;
+}
+.patch-dialog progress { width: 100%; accent-color: #9c341c; }
+.patch-dialog [role=alert] { color: #922817; }
+.patch-dialog footer { justify-content: flex-end; }
+.patch-dialog footer:empty { display: none; }
+.patch-dialog footer button { min-height: 40px; padding: 7px 14px; justify-content: center; display: flex; align-items: center; gap: 5px; font-size: 15px; }
+.patch-dialog footer .patch-link { padding-inline: 0; margin-right: auto; background: none; color: var(--gold); border: none; text-decoration: underline; }
+@media (max-width: 410px) {
+  .patch-dialog footer button { padding: 5px 7px; font-size: 13px; }
+}
+.ledger .version-line { border-top: none; padding-top: 0; margin-bottom: 6px; }

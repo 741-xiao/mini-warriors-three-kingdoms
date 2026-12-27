@@ -1,0 +1,126 @@
+.desktop #rotate, .desktop:not(.fullscreen) .exit-screen, .desktop.fullscreen .enter-screen {
+  display: none;
+}
+
+/* A window snapped into a tall column still has a landscape play area. */
+@media (orientation: portrait) {
+  .desktop body { display: grid; place-items: center; }
+  .desktop #root { height: 78vw; }
+}
+
+.desktop button:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+.desktop .war-hud header {
+  gap: clamp(8px, 1.4vw, 28px);
+  align-items: center;
+}
+.desktop .war-hud .stock { margin: 0 auto; }
+.desktop .stock small { display: none; }
+.desktop-tools {
+  display: flex;
+  align-items: center;
+  border-radius: 9px;
+  background: var(--obsidian-glass);
+  border: 1px solid var(--bronze-strong);
+  box-shadow: var(--bronze-sheen), var(--elevation-md);
+  overflow: hidden;
+  flex: none;
+}
+.desktop-tools button {
+  display: grid;
+  place-items: center;
+  width: clamp(32px, 3.4vw, 44px);
+  height: clamp(34px, 3.5vw, 46px);
+  background: transparent;
+  border: 0;
+  outline-offset: -3px;
+}
+.desktop-tools button + button { border-left: 1px solid var(--bronze-hairline); }
+.desktop-tools button:hover { background: #513a25; color: var(--gold-bright); }
+.desktop .war-hud nav kbd { display: none; }
+
+@media (min-width: 800px) {
+  .desktop {
+    --safe-left: clamp(14px, 1.65vw, 36px);
+    --safe-right: var(--safe-left);
+    --safe-area-top: clamp(10px, 1.85vh, 22px);
+    --safe-area-bottom: clamp(12px, 2.4vh, 28px);
+  }
+  .desktop .wm-intel { left: var(--safe-left); }
+  .desktop .wm-center { right: var(--safe-right); }
+  .desktop .war-hud .stock {
+    gap: 0;
+    padding: 6px 0;
+    background: var(--obsidian-glass);
+    border: 1px solid var(--bronze-strong);
+    border-radius: 10px;
+    box-shadow: var(--bronze-sheen), var(--elevation-md);
+  }
+  .desktop .stock span {
+    display: grid;
+    grid-template-columns: 24px auto;
+    align-content: center;
+    justify-content: center;
+    text-align: left;
+    padding: 0 3px;
+    gap: 0 clamp(2px, .5vw, 10px);
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    font-size: clamp(12px, 1.2vw, 16px);
+    line-height: 1.25;
+  }
+  .desktop .stock span + span { border-left: 1px solid var(--bronze-hairline); }
+  .desktop .stock svg { grid-row: span 2; margin: 0; }
+  .desktop .stock small {
+    display: block;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .14em;
+  }
+  .desktop .war-hud nav { gap: clamp(8px, 1.1vw, 18px); }
+  .desktop .war-hud nav button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(5px, .75vw, 12px);
+    width: auto;
+    height: clamp(46px, 7.8vh, 62px);
+    padding: 0 clamp(11px, 1.2vw, 22px);
+    aspect-ratio: auto;
+    border-radius: 10px;
+  }
+  .desktop .war-hud nav .seal-art { position: static; height: 76%; width: auto; }
+  .desktop .war-hud nav strong {
+    position: static;
+    padding: 0;
+    transform: none;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    font-size: clamp(16px, 1.5vw, 21px);
+  }
+  .desktop .war-hud nav kbd {
+    display: inline-block;
+    font: 600 12px/18px var(--font-ui);
+    width: 19px;
+    border: 1px solid var(--bronze-strong);
+    border-radius: 4px;
+    color: #f5d59b;
+    background: #160e0980;
+  }
+  .desktop .war-hud nav .scene-link {
+    padding-inline: clamp(16px, 2vw, 32px);
+    background: linear-gradient(#bb3d28, #791d13);
+  }
+}
+
+@media (min-width: 756px) and (max-width: 910px) {
+  .desktop .stock span { font-size: 11px; padding-inline: 1px; }
+  .desktop .stock svg { width: 19px; }
+}

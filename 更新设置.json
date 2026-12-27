@@ -1,0 +1,11 @@
+{
+  "url": "https://raw.githubusercontent.com/741-xiao/mini-warriors-three-kingdoms/main/release/updates/",
+  "notes": [
+    "新增游戏内检查更新，支持下载变化的资源。",
+    "更新前自动备份进度，断网时可以继续游戏。"
+  ],
+  "required": false,
+  "minShell": "1.3.0",
+  "publishDir": "",
+  "sshTarget": ""
+}

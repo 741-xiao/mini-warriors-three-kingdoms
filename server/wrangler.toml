@@ -1,0 +1,20 @@
+name = "mw3k-redeem-worker"
+main = "worker.ts"
+compatibility_date = "2026-01-01"
+
+# 部署前执行：wrangler kv namespace create CODES_KV
+# 将返回的 id 填入下方即可
+[[kv_namespaces]]
+binding = "CODES_KV"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+[[durable_objects.bindings]]
+name = "CODE_LOCKS"
+class_name = "CodeRedeemLock"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["CodeRedeemLock"]
+
+# 部署前执行：wrangler secret put ADMIN_SECRET
+# 本地调试可在 server/.dev.vars 中写入 ADMIN_SECRET=your_dev_secret

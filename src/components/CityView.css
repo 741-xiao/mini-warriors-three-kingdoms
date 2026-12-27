@@ -1,0 +1,397 @@
+.town {
+  position: absolute;
+  inset: 0;
+  background: #14110e;
+  overflow: hidden;
+  color: #2d1e12;
+  font-size: clamp(13px, 1.85vw, 16px);
+  font-weight: 700;
+  user-select: none;
+}
+.town-bg-3d {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  user-select: none;
+}
+.town::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(12, 10, 8, 0.5) 0%,
+      rgba(12, 10, 8, 0.14) 15%,
+      transparent 28%,
+      transparent 74%,
+      rgba(10, 11, 11, 0.18) 85%,
+      rgba(10, 9, 8, 0.58) 100%
+    ),
+    radial-gradient(ellipse 96% 88% at 50% 48%, transparent 62%, rgba(10, 8, 7, 0.34) 100%);
+  pointer-events: none;
+}
+.town button {
+  cursor: pointer;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.town-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  container-type: size;
+}
+@keyframes townBeaconFloat {
+  0%, 100% { transform: rotate(45deg) translate(0, 0); }
+  50% { transform: rotate(45deg) translate(-1.5px, -1.5px); }
+}
+@keyframes townBeaconPulse {
+  0%, 100% { opacity: 0.65; transform: scale(1); }
+  50% { opacity: 0.18; transform: scale(1.65); }
+}
+.town-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(3px, 0.7cqh, 6px);
+  background: none;
+  border: none;
+  padding: 3px 4px;
+  min-width: 44px;
+  min-height: 36px;
+  z-index: 2;
+  transition: transform .18s ease, filter .18s ease;
+}
+.town-node:hover,
+.town-node:focus-visible {
+  z-index: 10;
+  transform: translate(-50%, calc(-50% - 2px));
+  outline: none;
+}
+.town-node:active {
+  transform: translate(-50%, -50%) scale(0.96);
+  filter: brightness(1.16);
+}
+.town-pin {
+  position: relative;
+  display: block;
+  width: clamp(8px, 1.05cqw, 11px);
+  height: clamp(8px, 1.05cqw, 11px);
+  transform: rotate(45deg);
+  border-radius: 2px;
+  background: linear-gradient(135deg, #fff6d6 0%, #e8c26b 52%, #a8762a 100%);
+  border: 1.5px solid rgba(30, 19, 10, 0.88);
+  box-shadow:
+    0 0 0 1.5px rgba(232, 194, 107, 0.34),
+    0 0 10px rgba(245, 204, 110, 0.72),
+    0 2px 5px rgba(0, 0, 0, 0.7);
+  animation: townBeaconFloat 2.8s ease-in-out infinite;
+  pointer-events: none;
+  transition: box-shadow .18s ease, background .18s ease;
+}
+.town-pin::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1px solid rgba(242, 206, 124, 0.68);
+  border-radius: 3px;
+  animation: townBeaconPulse 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+.town-node[data-building="palace"] .town-pin {
+  width: clamp(10px, 1.25cqw, 13px);
+  height: clamp(10px, 1.25cqw, 13px);
+  background: linear-gradient(135deg, #fff8dc 0%, #f2c968 48%, #c53b26 100%);
+  box-shadow:
+    0 0 0 2px rgba(242, 201, 104, 0.45),
+    0 0 14px rgba(245, 204, 110, 0.85),
+    0 2px 6px rgba(0, 0, 0, 0.75);
+}
+.town-node:hover .town-pin,
+.town-node:focus-visible .town-pin {
+  box-shadow:
+    0 0 0 2px rgba(255, 232, 166, 0.62),
+    0 0 16px rgba(255, 218, 128, 0.95),
+    0 3px 8px rgba(0, 0, 0, 0.75);
+}
+.town-plaque, .town-node i {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px .34em 2px .5em;
+  gap: .32em;
+  font-family: var(--font-imperial, "Songti SC", "KaiTi", serif);
+  font-size: clamp(10px, 1.42cqw, 14px);
+  line-height: 1.24;
+  white-space: nowrap;
+  color: #f6efe0;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  background: linear-gradient(180deg, rgba(26, 20, 16, 0.92) 0%, rgba(13, 10, 8, 0.94) 100%);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(214, 174, 108, 0.58);
+  border-radius: 5px;
+  box-shadow: inset 0 1px 0 rgba(245, 224, 176, 0.18), 0 3px 10px rgba(0, 0, 0, 0.58);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.92);
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.town-node[data-building="palace"] .town-plaque {
+  border-color: rgba(240, 201, 112, 0.78);
+  box-shadow: inset 0 1px 0 rgba(255, 234, 180, 0.24), 0 4px 12px rgba(0, 0, 0, 0.62);
+}
+.town-node:hover .town-plaque,
+.town-node:focus-visible .town-plaque {
+  border-color: rgba(245, 212, 128, 0.92);
+  background: linear-gradient(180deg, rgba(34, 26, 19, 0.94) 0%, rgba(18, 14, 10, 0.95) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 238, 188, 0.3),
+    0 0 12px rgba(232, 194, 107, 0.34),
+    0 5px 14px rgba(0, 0, 0, 0.66);
+}
+.town-node b {
+  font-family: var(--font-ui, system-ui, sans-serif);
+  color: #f0cf7b;
+  padding: 0 .32em;
+  background: rgba(232, 194, 107, 0.18);
+  border: 1px solid rgba(232, 194, 107, 0.38);
+  border-radius: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.town-node i {
+  position: absolute;
+  right: -6px;
+  top: -2px;
+  font-size: clamp(9px, 1.12cqw, 12px);
+  color: #f6efe0;
+  background: linear-gradient(180deg, #dc4c36, #9d2416);
+  border-color: rgba(242, 206, 124, 0.8);
+  font-style: normal;
+  transform: rotate(6deg);
+  padding: 1px 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+@media (prefers-reduced-motion: reduce) {
+  .town-pin, .town-pin::after { animation: none; }
+}
+.town-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 300;
+  background: rgba(10, 8, 7, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  grid-template: 100% / 100%;
+}
+.town-panel {
+  width: min(100%, 760px);
+  height: min(100%, 460px);
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px 10px;
+  border-radius: 11px;
+  border: 1.5px solid rgba(214, 174, 108, 0.52);
+  background: linear-gradient(180deg, rgba(28, 23, 19, 0.96) 0%, rgba(16, 13, 11, 0.98) 100%);
+  box-shadow: inset 0 1px 0 rgba(245, 224, 176, 0.16), 0 18px 44px rgba(0, 0, 0, 0.74);
+}
+.town-panel header, .town-wallet, .town-line, .town-panel span, .town-panel h3 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(4px, 1vw, 12px);
+}
+.town-panel header { padding: 0 0 7px 6px; color: #f6efe0; }
+.town-panel h2 { font-family: var(--font-imperial, "Songti SC", "KaiTi", serif); font-size: 1.25em; color: #e8c26b; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8); margin-right: auto; letter-spacing: 0.08em; }
+.town-panel h3 { font-size: 1.1em; color: #5e2c14; }
+.town-panel p { font-size: .93em; line-height: 1.45; color: #3a2616; }
+.town-panel small { font-size: .85em; color: #6a4f34; }
+.town-panel button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  min-height: clamp(36px, 10vh, 44px);
+  border: 1px solid rgba(92, 60, 22, 0.75);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 206, 0.55), 0 2px 6px rgba(0, 0, 0, 0.32);
+  border-radius: 7px;
+  font-weight: 800;
+  padding: 3px clamp(7px, 1.6vw, 18px);
+  color: #241508;
+  background: linear-gradient(180deg, #ebd083 0%, #cfa049 58%, #b07f2b 100%);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.town-panel button:hover:not(:disabled) { filter: brightness(1.06); }
+.town-panel button:disabled { filter: grayscale(.8); opacity: .68; cursor: default; }
+.town-panel button:active:not(:disabled) { filter: brightness(1.08); transform: translateY(1px); }
+.town-panel .town-red {
+  background: linear-gradient(180deg, #d84b36, #a5281a);
+  border-color: rgba(232, 194, 107, 0.52);
+  color: #f6efe0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+.town-panel .town-close {
+  width: 38px;
+  min-height: 38px;
+  border-radius: 50%;
+  font-size: 22px;
+  line-height: 1;
+  margin-left: 6px;
+  background: rgba(24, 19, 15, 0.92);
+  border: 1px solid rgba(214, 174, 108, 0.48);
+  color: #e8c26b;
+  box-shadow: inset 0 1px 0 rgba(245, 224, 176, 0.14);
+  transition: border-color .15s ease, color .15s ease;
+}
+.town-panel .town-close:hover {
+  border-color: rgba(242, 212, 143, 0.88);
+  color: #fff2cc;
+}
+.town-wallet {
+  background: rgba(12, 10, 8, 0.88);
+  color: #f6efe0;
+  padding: 5px 6px;
+  border: 1px solid rgba(214, 174, 108, 0.28);
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  justify-content: space-evenly;
+  font-variant-numeric: tabular-nums;
+  font-size: .92em;
+}
+.town-panel span { gap: 4px; }
+.town-content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(6px, 2vh, 14px);
+  background: linear-gradient(180deg, #f7f0df 0%, #eadbc0 100%);
+  box-shadow: inset 0 1px 8px rgba(82, 56, 26, 0.18);
+  border: 1px solid rgba(214, 174, 108, 0.45);
+  border-radius: 0 0 6px 6px;
+}
+.town-stack, .town-paper, .town-upgrade>div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: clamp(6px, 2vh, 16px);
+  text-align: center;
+}
+.town-stack, .town-upgrade { min-height: 100%; }
+.town-line { width: 100%; justify-content: space-evenly; }
+.town-tabs { gap: 4px; width: auto; }
+.town-tabs button { min-width: 0; flex: 1; padding-inline: clamp(7px, 1.6vw, 14px); }
+.town-tabs button[aria-pressed="false"] {
+  background: rgba(24, 20, 16, 0.88);
+  color: #d8cbb4;
+  border-color: rgba(214, 174, 108, 0.34);
+  box-shadow: inset 0 1px 0 rgba(245, 224, 176, 0.1);
+}
+.town-grid {
+  display: grid;
+  width: 100%;
+  grid-auto-columns: minmax(0,1fr);
+  grid-auto-flow: column;
+  gap: clamp(4px, 1vw, 12px);
+}
+.town-paper, .town-panel .town-choice {
+  background: rgba(255, 251, 240, 0.72);
+  border-radius: 7px;
+  border: 1px solid rgba(168, 130, 74, 0.42);
+  padding: 7px 4px;
+  box-shadow: 0 2px 6px rgba(64, 42, 18, 0.08);
+}
+.town-panel .town-choice { flex-wrap: wrap; white-space: normal; gap: 1px; padding: 3px 2px; color: #2d1e12; }
+.town-choice[aria-pressed="true"] {
+  background: rgba(232, 194, 107, 0.36);
+  border-color: #b03020;
+  box-shadow: inset 0 0 0 1px rgba(176, 48, 32, 0.6);
+}
+.town-choice img, .town-recruit img {
+  width: clamp(35px, 12vh, 64px);
+  height: clamp(35px, 12vh, 64px);
+  object-fit: contain;
+  filter: drop-shadow(0 3px 5px rgba(24, 14, 6, 0.42));
+}
+.town-recruit button { width: 90%; }
+.town-upgrade { display: grid; grid-template-columns: 40% 60%; align-items: center; }
+.town-emblem {
+  width: clamp(58px, 18vh, 92px);
+  height: clamp(58px, 18vh, 92px);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 35% 30%, #3a2d22 0%, #1d1611 72%, #110d0a 100%);
+  border: 2px solid rgba(214, 174, 108, 0.72);
+  box-shadow:
+    inset 0 0 0 4px rgba(18, 14, 11, 0.9),
+    inset 0 0 0 5px rgba(214, 174, 108, 0.35),
+    0 6px 16px rgba(42, 26, 12, 0.34);
+}
+.town-emblem span {
+  font-size: clamp(24px, 7vh, 38px);
+  font-weight: 900;
+  color: #e8c26b;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+  line-height: 1;
+}
+.town-upgrade .town-grid { grid-auto-flow: row; }
+.town-upgrade>div { gap: clamp(5px, 3vh, 18px); }
+.town-short {
+  color: #b83220;
+  background: rgba(184, 50, 32, 0.09);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+.town-toast {
+  position: absolute;
+  z-index: 310;
+  top: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #f6efe0;
+  border: 1px solid rgba(214, 174, 108, 0.55);
+  background: rgba(18, 15, 13, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+  padding: 7px 22px;
+  white-space: nowrap;
+  pointer-events: none;
+  border-radius: 6px;
+}
+@media (max-width: 680px) {
+  .town-wallet {
+    font-size: clamp(11px, 1.8vw, 13px);
+    padding: 4px;
+    gap: 4px;
+  }
+  .town-line.town-tabs {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+  .town-tabs button {
+    padding-inline: 6px;
+    font-size: 0.9em;
+  }
+}
+@media (max-height: 360px) {
+  .town-paper { padding-block: 3px; gap: 4px; }
+  .town-panel header { padding-bottom: 3px; }
+  .town-content { padding: 5px 7px; }
+  .town-panel button { min-height: 34px; }
+}
