@@ -44,20 +44,13 @@ try {
   await sent('ready '+host.version);
   await tap('主公');
   await tap('检查更新');
-  await capture('setup');
-  const input = page.getByRole('textbox');
-  await input.fill('http://example.com');
-  await tap('验证并保存');
-  await page.getByRole('alert').waitFor();
-  await input.fill(feed);
-  await tap('验证并保存');
   await sent('check '+feed);
   await message({type:'error',message:'未通过验证'});
+  // The production build has a fixed GitHub update source, so the address field is hidden.
   assert.equal(await state('juntuan.update.url'),null);
   await tap('重试');
   await message({type:'current'});
   await page.getByText('已是最新版本。').waitFor();
-  assert.equal(await state('juntuan.update.url'),feed);
   await back();
   await tap('领俸禄');
   await page.reload();
