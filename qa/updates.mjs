@@ -65,6 +65,7 @@ try {
   await capture('prompt');
   await tap('稍后更新');
   await tap('主公'); await tap('检查更新');
+  await sent('check '+feed);
   await message({...offer,required:true});
   await back();
   await button('立即更新').waitFor();
