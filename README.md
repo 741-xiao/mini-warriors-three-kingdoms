@@ -9,7 +9,12 @@
 
 ## 安装包
 
-安装包位于 `release/` 目录。Windows 使用 `.exe`，Android 使用 `.apk`。
+打开 [v1.3.0 Release 下载页](https://github.com/741-xiao/mini-warriors-three-kingdoms/releases/tag/v1.3.0)，在 Assets 区域可以直接下载。
+
+- [Windows 安装包](https://github.com/741-xiao/mini-warriors-three-kingdoms/releases/download/v1.3.0/Sanguo-Xiaojuntuan-v1.3.0.exe)
+- [Android 安装包](https://github.com/741-xiao/mini-warriors-three-kingdoms/releases/download/v1.3.0/Sanguo-Xiaojuntuan-v1.3.0.apk)
+
+仓库中的 `release/` 目录也保留了对应安装包。
 
 ## 更新
 
